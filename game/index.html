@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twin Postcards — Spot the Difference</title>
+  <meta name="description" content="A complete offline spot-the-difference game with four illustrated postcard scenes.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="topbar">
+      <div class="brand" aria-label="Twin Postcards">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+        <div>
+          <p class="eyebrow">The curious courier presents</p>
+          <h1>Twin Postcards</h1>
+        </div>
+      </div>
+      <nav class="level-map" id="levelMap" aria-label="Choose a postcard level"></nav>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" type="button" aria-label="Mute sound" title="Sound (M)">♪</button>
+        <button class="ghost-button" id="helpButton" type="button">How to play</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Game status">
+      <div class="level-copy">
+        <p id="levelKicker">Postcard 1 of 4 · Gentle</p>
+        <h2 id="levelTitle">Harbor Dawn</h2>
+        <p id="levelSubtitle">A sleepy port wakes up in coral and teal</p>
+      </div>
+      <div class="stat remaining-stat">
+        <span>Still hiding</span>
+        <strong><span id="remainingCount">7</span><small> differences</small></strong>
+        <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
+      </div>
+      <div class="stat"><span>Score</span><strong id="scoreValue">0</strong><small id="comboValue">Find one to start a combo</small></div>
+      <div class="stat"><span>Time</span><strong id="timeValue">0:00</strong><small id="parValue">Par 2:30</small></div>
+      <div class="stat"><span>Misses</span><strong id="missValue">0</strong><small>Wrong taps cost 25</small></div>
+    </section>
+
+    <section class="board" aria-label="Two postcards to compare">
+      <article class="postcard">
+        <div class="postcard-label"><span>Postcard A</span><small>Original</small></div>
+        <div class="scene" id="sceneLeft" tabindex="0" role="button" aria-label="Left postcard. Click a difference, or use arrow keys and Enter."></div>
+      </article>
+      <div class="versus" aria-hidden="true">vs</div>
+      <article class="postcard">
+        <div class="postcard-label"><span>Postcard B</span><small>Something changed…</small></div>
+        <div class="scene" id="sceneRight" tabindex="0" role="button" aria-label="Right postcard. Click a difference, or use arrow keys and Enter."></div>
+      </article>
+      <div class="toast" id="toast" role="status" aria-live="polite">Compare the twins. Click either postcard when you spot a change.</div>
+      <section class="complete-card" id="completeCard" hidden aria-live="polite">
+        <p class="complete-kicker">Postcard complete</p>
+        <h2 id="completeTitle">Every difference found!</h2>
+        <div class="stars" id="stars" aria-label="Three stars">★ ★ ★</div>
+        <p id="completeSummary"></p>
+        <div class="complete-actions">
+          <button class="primary-button" id="nextButton" type="button">Next postcard →</button>
+          <button class="ghost-button dark" id="replayButton" type="button">Replay this one</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="controls">
+      <div class="control-group">
+        <button class="primary-button" id="hintButton" type="button">◎ Hint <span id="hintCount">3 left</span></button>
+        <button class="ghost-button" id="restartButton" type="button">↻ Restart</button>
+        <button class="ghost-button" id="skipButton" type="button">Next scene →</button>
+      </div>
+      <p class="keyboard-help"><kbd>←↑↓→</kbd> aim · <kbd>Enter</kbd> guess · <kbd>Tab</kbd> switch postcard · <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>M</kbd> sound</p>
+      <p class="campaign" id="campaignValue">Campaign score 0 · 0 of 4 postcards complete</p>
+    </footer>
+  </main>
+
+  <dialog class="help-dialog" id="helpDialog">
+    <button class="dialog-close" id="closeHelpButton" type="button" aria-label="Close help">×</button>
+    <p class="eyebrow">Field guide</p>
+    <h2>How to play</h2>
+    <ol>
+      <li>Compare Postcard A and B. Every scene hides a different number of changes.</li>
+      <li>Click the change on either picture. A gold ring marks it on both twins.</li>
+      <li>Fast finds build a combo. Wrong taps break it and cost 25 points.</li>
+      <li>Hints ring one hiding place, but cost 50 points. You get three per scene.</li>
+      <li>Finish all four postcards for the full campaign score and star rating.</li>
+    </ol>
+    <p>Keyboard players can aim with the arrow keys and press Enter to guess.</p>
+    <button class="primary-button" id="startHelpButton" type="button">Start hunting</button>
+  </dialog>
+
+  <p class="sr-only" id="screenReaderStatus" role="status" aria-live="polite"></p>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
